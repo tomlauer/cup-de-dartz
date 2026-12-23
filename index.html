@@ -144,7 +144,7 @@ section{padding:clamp(5rem,22vw,9rem) var(--seite) 0}
 .balken{display:flex;margin-top:.8rem}
 .balken div{padding:.7rem 1.1rem .75rem 1.2rem;font-weight:600;line-height:1.2;clip-path:polygon(var(--kante) 0,100% 0,calc(100% - var(--kante)) 100%,0 100%)}
 .balken .tv{font-size:2.3rem;line-height:1.05;color:inherit;margin:0}
-.balken .a{flex:150;background:#2a2a2e}.balken .b{flex:170;background:var(--rot);margin-left:-.3rem}
+.balken .a{flex:1;background:#2a2a2e}.balken .b{flex:1;background:var(--rot);margin-left:-.3rem}
 
 /* ---------- Modus als TV-Grafik ---------- */
 .feld{display:none;margin:2.2rem calc(var(--seite)*-.45) 0}.js .feld{display:block}
@@ -298,7 +298,7 @@ section{padding:clamp(5rem,22vw,9rem) var(--seite) 0}
   </div>
   <p class="zahlen"><a class="knopf" target="_blank" rel="noopener" href="https://paypal.me/ThomasLauer/60EUR">60 € mit PayPal zahlen</a><span class="klein">Bitte „Freunde und Familie“ wählen.</span></p>
   <div class="topf auf"><span class="klein">Preisgeld</span><span class="tv">320 €</span>
-    <div class="balken"><div class="a"><span class="tv">150 €</span>in den Ligen</div><div class="b"><span class="tv">170 €</span>in der K.-o.-Phase</div></div></div>
+    <div class="balken"><div class="a"><span class="tv">160 €</span>in den Ligen</div><div class="b"><span class="tv">160 €</span>in der K.-o.-Phase</div></div></div>
 </div></section>
 
 <section id="modus"><div class="in">
@@ -519,8 +519,8 @@ const schwenk = async (platz, daten) => {
   const feld = $('#feld'), svg = $('svg', feld), NS = 'http://www.w3.org/2000/svg';
   const SX = [128, 180, 250, 302], LY = i => 62 + i * 74;                       // Plätze 1-4 je Liga, Mitte der Bahn
   const STUFEN = [['Losung', '16 Spieler', 2600, 'Das Los entscheidet, wer wo startet.'], ['Runde 1', 'Vier Ligen', 3900, 'Jeder gegen jeden. Ein Leg 501.'],
-    ['Runde 2', 'Auf und ab', 3600, 'Zwei steigen auf. Zwei steigen ab.'], ['Runde 3', 'Auf und ab', 3600, '150 Euro werden in den Ligen ausgespielt.'],
-    ['Runde 4', 'Letzte Chance', 3900, 'Wer jetzt oben landet, ist weiter.'], ['K.-o.', 'Viertelfinale', 3000, 'Liga 1 und 2 spielen um 170 Euro. Zwei Gewinnlegs.'],
+    ['Runde 2', 'Auf und ab', 3600, 'Zwei steigen auf. Zwei steigen ab.'], ['Runde 3', 'Auf und ab', 3600, '160 Euro werden in den Ligen ausgespielt.'],
+    ['Runde 4', 'Letzte Chance', 3900, 'Wer jetzt oben landet, ist weiter.'], ['K.-o.', 'Viertelfinale', 3000, 'Liga 1 und 2 spielen um 160 Euro. Zwei Gewinnlegs.'],
     ['K.-o.', 'Halbfinale', 2800, 'Drei Gewinnlegs. Unten geht es für die letzten zwei aus Liga 4 um die Ananas.'], ['Finale', 'und Ananas', 5200, 'Vier Gewinnlegs. Einer gewinnt, einer kriegt die Ananas.']];
   const T = (x, y, t, k) => `<text x="${x}" y="${y}" class="${k}">${t}</text>`;
   const ananas = '<g class="frucht" style="opacity:0;transition:opacity .4s"><path d="M0-9C-7-9-9-2-9 4S-5 15 0 15 9 10 9 4 7-9 0-9Z" fill="#f0b400"/><path d="M-6-3L6 9M-8 4L2 14M6-3L-6 9M8 4L-2 14" stroke="#8a5f00" stroke-width="1.2"/><path d="M0-8C-2-13-7-15-10-15-7-12-5-10-3-8M0-8C2-13 7-15 10-15 7-12 5-10 3-8M0-7C-3-13-1-18 0-21 1-18 3-13 0-7Z" fill="#35c878"/></g>';
