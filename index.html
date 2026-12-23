@@ -62,8 +62,21 @@ section .tag{margin-bottom:.9rem}
 .js .text>h1{transform:scale(1.7) translateX(-5%);transform-origin:50% 70%;transition:opacity .12s,transform .5s cubic-bezier(.16,1,.3,1)}
 .js .titel .text>*{opacity:1;transform:none}.js .titel .text>:nth-child(2){transition-delay:.55s}.js .titel .text>:nth-child(3){transition-delay:.75s}
 .punkte{position:absolute;inset:auto 0 max(5rem,11vh);text-align:center;font-size:min(55vw,32vh);line-height:1;letter-spacing:-.01em;padding-right:.12em;pointer-events:none;opacity:0}
-.nochmal{position:absolute;right:var(--seite);bottom:max(.8rem,env(safe-area-inset-bottom));min-height:2.75rem;display:none;background:none;border:0;color:var(--grau);font-weight:600;font-size:.9375rem;padding:0 .2rem;cursor:pointer;opacity:0;transition:opacity .5s}
+.nochmal{position:absolute;left:var(--seite);bottom:max(.8rem,env(safe-area-inset-bottom));min-height:2.75rem;display:none;background:none;border:0;color:var(--grau);font-weight:600;font-size:.9375rem;padding:0 .2rem;cursor:pointer;opacity:0;transition:opacity .5s}
 .js .nochmal{display:block}.js .titel .nochmal{opacity:1}
+/* Startbildschirm: Browser erlauben Ton erst nach dem ersten Tipp */
+.tor{position:fixed;inset:0;z-index:20;width:100%;border:0;background:#000;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:none;transition:opacity .45s}
+.tor[hidden]{display:none}.tor.weg{opacity:0;pointer-events:none}
+.tor i{display:block;width:min(34vw,19vh);aspect-ratio:1;margin:0 auto 9vh;border-radius:50%;border:min(1vw,.55vh) solid #fff1dc;box-shadow:0 0 38px rgb(255 214 160/.55),inset 0 0 30px rgb(255 214 160/.38);animation:atmen 2.6s ease-in-out infinite;position:relative}
+.tor i::after{content:"";position:absolute;left:54%;top:50%;translate:-50% -50%;border:solid transparent;border-width:min(3.4vw,1.9vh) 0 min(3.4vw,1.9vh) min(5.6vw,3.1vh);border-left-color:#fff1dc}
+.tor b{display:block;font-weight:400;font-size:min(9.4vw,3.2rem);line-height:1.1}
+.tor small{display:block;margin-top:.5rem;font:600 1rem/1.3 Stahl,sans-serif;color:var(--grau)}
+@keyframes atmen{50%{opacity:.5;transform:scale(.965)}}
+html.zu{overflow:hidden}
+.tonknopf{position:fixed;z-index:6;right:max(.7rem,calc(var(--seite) - .6rem));bottom:max(.55rem,env(safe-area-inset-bottom));width:2.75rem;height:2.75rem;display:none;place-items:center;border:0;border-radius:50%;background:rgb(12 12 13/.72);box-shadow:inset 0 0 0 1px #3c3c42;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.js .tonknopf{display:grid}
+.tonknopf svg{width:1.3rem;fill:none;stroke:var(--weiss);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tonknopf .aus{display:none}.tonknopf[aria-pressed=false] .an{display:none}.tonknopf[aria-pressed=false] .aus{display:block}
 .schweb{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
 /* ---------- Objekt ---------- */
@@ -207,19 +220,21 @@ section{padding:clamp(5rem,22vw,9rem) var(--seite) 0}
 .unten{display:flex;justify-content:space-between;align-items:center;color:var(--grau);font-weight:600;font-size:1rem}
 .unten button{border:0;background:none;min-height:2.75rem;padding:0 .2rem;cursor:pointer}
 @media (min-width:48rem){.stand{margin-inline:0}.karten{margin-inline:0;padding:0}.karten>div{flex:1}.regeln{grid-template-columns:repeat(4,1fr)}.feld{margin-inline:0}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.tor i{animation:none}*{transition-duration:.01ms!important;transition-delay:0s!important}}
 @media (prefers-reduced-transparency:reduce){.leiste{background:#0c0c0d;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
 <canvas class="schweb" aria-hidden="true"></canvas>
+<button class="tor" type="button" hidden><span><i></i><b class="tv">Tippen zum Start</b><small>Mit Ton</small></span></button>
+<button class="tonknopf" type="button" aria-label="Ton" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5Z"/><path class="an" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="aus" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <header class="kopf" id="start">
   <div class="buehne">
     <div class="bild"><video id="film" muted playsinline preload="auto" data-treffer="1.30,2.79,4.29" poster="standbild.jpg?v=59226301" src="film.mp4?v=1e6900ca"></video></div>
     <div class="punkte tv" aria-hidden="true"></div>
     <div class="text"><h1 class="tv">Cup de <b>Dartz</b></h1><p class="binde tv"><span>So 27.12.</span><span>13 Uhr</span><span>Kaufering</span></p>
     <p class="zaehler" role="timer" aria-label="Countdown bis zum Turnier"></p></div>
-    <button class="nochmal" type="button">Mit Ton ansehen</button>
+    <button class="nochmal" type="button">Noch mal ansehen</button>
   </div>
 </header>
 
@@ -324,7 +339,7 @@ section{padding:clamp(5rem,22vw,9rem) var(--seite) 0}
       <p class="ansage tv" aria-live="polite"></p>
       <div class="fertig" hidden><p class="tv"></p><div><button class="knopf" data-neu>Noch mal</button><a class="knopf leise" data-teilen target="_blank" rel="noopener">In WhatsApp angeben</a></div></div>
     </div>
-    <div class="unten"><span data-best></span><button data-ton>Ton aus</button></div>
+    <div class="unten"><span data-best></span></div>
   </div>
 </div></section>
 </main>
@@ -379,19 +394,45 @@ const takt = () => {
   uhr = requestAnimationFrame(takt);
   const t = film.currentTime;
   while (gezeigt < 2 && t >= TREFFER[gezeigt]) zahlZeigen(++gezeigt);
-  if (t >= TREFFER[2] || film.ended) { titelZeigen(); if (film.ended) cancelAnimationFrame(uhr); }
+  if (t >= TREFFER[2] || film.ended) titelZeigen();
+  if (t > film.duration - 1.1 || film.ended) musikStart();
+  if (film.ended) cancelAnimationFrame(uhr);
 };
-const abspielen = ton => {
+/* ---------- Ton: ein Schalter für Film, Musik und Pfeile ---------- */
+let ton = true;
+const musik = $('#musik'), tor = $('.tor'), tonKnopf = $('.tonknopf'), LAUT = .9;
+let musikAn = false, blende = 0;
+const musikRegeln = () => {                              // läuft ab dem ersten Tipp stumm mit, damit sie später ohne neuen Tipp hörbar werden darf
+  if (!musik) return;
+  musik.muted = !(ton && musikAn); if (ton && musikAn && !document.hidden) musik.play().catch(() => {}); else if (document.hidden) musik.pause();
+};
+const musikStart = () => {
+  if (!musik || musikAn) return; musikAn = true; musik.currentTime = 0; musikRegeln(); clearInterval(blende); let v = 0; musik.volume = 0;
+  blende = setInterval(() => { musik.volume = v = Math.min(LAUT, v + .03); if (v >= LAUT) clearInterval(blende); }, 60);
+};
+const musikStopp = () => { musikAn = false; musikRegeln(); };
+tonKnopf.addEventListener('click', () => { ton = !ton; tonKnopf.setAttribute('aria-pressed', ton); film.muted = !ton; if (ton && ruhig) musikStart(); musikRegeln(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) film.pause(); else if (film.currentTime > 0 && !film.ended) film.play().catch(() => {}); musikRegeln(); });
+
+const abspielen = () => {
   cancelAnimationFrame(uhr); gezeigt = 0; buehne.classList.remove('titel'); punkte.getAnimations().forEach(a => a.cancel());
-  film.muted = !ton; film.currentTime = 0;
-  return film.play().then(() => { film.classList.add('da'); takt(); }).catch(() => { film.classList.add('da'); film.load(); titelZeigen(); });   // kein Autoplay: Standbild und Titel
+  musikStopp(); film.muted = !ton; film.currentTime = 0;
+  return film.play().then(() => { film.classList.add('da'); takt(); }).catch(f => { film.classList.add('da'); titelZeigen(); musikStart(); throw f; });
 };
 film.addEventListener('error', () => {              // manche Browser spielen Data-URLs nicht direkt
   if (film.dataset.blob) return titelZeigen(); film.dataset.blob = 1;
-  fetch(film.getAttribute('src')).then(r => r.blob()).then(b => { film.src = URL.createObjectURL(b); abspielen(false); }).catch(titelZeigen);
+  fetch(film.getAttribute('src')).then(r => r.blob()).then(b => { film.src = URL.createObjectURL(b); return abspielen(); }).catch(titelZeigen);
 });
-if (ruhig) { film.classList.add('da'); titelZeigen(); } else abspielen(false);
-$('.nochmal').addEventListener('click', () => abspielen(true));
+const start = () => {                                    // erst mit Ton versuchen; verbietet es der Browser, kommt der Startbildschirm
+  film.muted = false;
+  film.play().then(() => { film.pause(); if (musik) { musik.muted = true; musik.play().catch(() => {}); } abspielen().catch(() => {}); }).catch(() => { tor.hidden = false; document.documentElement.classList.add('zu'); });
+};
+tor.addEventListener('click', () => {
+  if (musik) { musik.muted = true; musik.play().catch(() => {}); }
+  abspielen().catch(() => {}); tor.classList.add('weg'); document.documentElement.classList.remove('zu'); setTimeout(() => tor.hidden = true, 500);
+});
+if (ruhig) { film.classList.add('da'); titelZeigen(); ton = false; tonKnopf.setAttribute('aria-pressed', false); } else start();
+$('.nochmal').addEventListener('click', () => abspielen().catch(() => {}));
 /* Beim Scrollen fährt die Kamera weiter in die Triple 20 und taucht ins Schwarz */
 const kopf = $('.kopf');
 const fahrt = () => {
@@ -550,8 +591,8 @@ const schwenk = async (platz, daten) => {
 {
   const ZAHLEN = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
   const stand = $('.stand'), brett = $('.brett'), griff = $('.griff'), ansage = $('.ansage'), fertig = $('.fertig'), wolke = $('.stand canvas'), cx = wolke.getContext('2d');
-  const felder = $$('.tafel div'), summeEl = $('.su'), tonKnopf = $('[data-ton]'), bestEl = $('[data-best]'), KLEIN = .6;
-  let ton = true, tempo = 1500, wuerfe = [], pf = null, spuren = [], griffAb = null, flug = false, raf = 0, best = 0, runde = 0;
+  const felder = $$('.tafel div'), summeEl = $('.su'), bestEl = $('[data-best]'), KLEIN = .6;
+  let tempo = 1500, wuerfe = [], pf = null, spuren = [], griffAb = null, flug = false, raf = 0, best = 0, runde = 0;
   try { best = +localStorage.getItem('dartz-best') || 0; } catch (e) {}
   const bestZeigen = () => bestEl.textContent = best ? `Bestleistung ${best}` : 'Zu schlagen: 180';
   bestZeigen();
@@ -701,7 +742,6 @@ const schwenk = async (platz, daten) => {
     const z = () => Math.random() + Math.random() - 1; werfen(z() * 500, tempo * Math.exp(z() * .7));
   });
   $('[data-neu]').addEventListener('click', start);
-  tonKnopf.addEventListener('click', () => { ton = !ton; tonKnopf.textContent = ton ? 'Ton aus' : 'Ton an'; });
   addEventListener('resize', () => { if (pf && !flug && !griffAb) { const m = masse(); pf.x = m.hx; pf.y = m.hy; malen(pf); } });
   $('[data-wurf]').href = '#spiel';          // direkt zur Scheibe
   start();
@@ -712,7 +752,7 @@ const schwenk = async (platz, daten) => {
   const schwarz = document.createElement('div'); schwarz.setAttribute('aria-hidden', 'true'); schwarz.style.cssText = 'height:200vh;background:#000'; document.body.append(schwarz);
   addEventListener('scroll', () => {
     const naht = schwarz.offsetTop; if (scrollY < naht) return;
-    scrollTo({ top: Math.min(scrollY - naht, 40), behavior: 'instant' }); fahrt(); if (!ruhig) { film.classList.remove('da'); abspielen(false); }
+    scrollTo({ top: Math.min(scrollY - naht, 40), behavior: 'instant' }); fahrt(); if (!ruhig) { film.classList.remove('da'); abspielen().catch(() => {}); }
   }, { passive: true });
 }
 })();
